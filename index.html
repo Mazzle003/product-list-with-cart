@@ -1,0 +1,762 @@
+<!doctype html>
+<html class="text-[62.5%]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Product List With Cart</title>
+  </head>
+  <body class="bg-[#fcf9f7] relative">
+    <main class="font-['Red_Hat_Text'] text-[#ad8985] text-[1.6rem] leading-[1.6]">
+      <div
+        class="w-[90%] max-width-[120rem] mx-auto py-[3rem] px-[0.5rem] md:px-0 py-[3rem] grid grid-cols-[1fr] lg:grid-cols-[4fr_2fr] items-start gap-[5rem] md:gap-[2rem]"
+      >
+        <div class="product-area grid grid-cols-[1fr] gap-[3rem]">
+          <div class="header flex items-center justify-between">
+            <h1 class="heading text-[#260f08] text-[3rem] md:text-[5rem] font-[700]">Desserts</h1>
+            <!-- <img id="menuIcon" class="md:hidden" src="./assets/images/icon-menu.svg" alt="Menu Icon" /> -->
+          </div>
+
+          <div class="products grid grid-cols-[1fr] md:grid-cols-[1fr_1fr_1fr] items-start gap-[1.5rem] gap-y-[3rem]">
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="product-image w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-waffle-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="product-image w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-waffle-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="product-image w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-waffle-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Waffle</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Waffle with Berries</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$6.50</p>
+              </div>
+            </div>
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-creme-brulee-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-creme-brulee-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-creme-brulee-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Crème Brûlée</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Vanilla Bean Crème Brûlée</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$7.00</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-macaron-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-macaron-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-macaron-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Macaron</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Macaron Mix of Five</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$8.00</p>
+              </div>
+            </div>
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-tiramisu-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-tiramisu-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-tiramisu-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Tiramisu</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Classic Tiramisu</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$5.50</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-baklava-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-baklava-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-baklava-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Baklava</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Pistachio Baklava</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$4.00</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-meringue-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-meringue-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-meringue-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Pie</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Lemon Meringue Pie</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$5.00</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-cake-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-cake-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-cake-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Cake</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Red Velvet Cake</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$4.50</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-brownie-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-brownie-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-brownie-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Brownie</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Salted Caramel Brownie</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$4.50</p>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product-img-box relative">
+                <img
+                  class="w-full md:hidden rounded-[1rem]"
+                  src="./assets/images/image-panna-cotta-mobile.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden md:block lg:hidden rounded-[1rem]"
+                  src="./assets/images/image-panna-cotta-tablet.jpg"
+                  alt="waffle image desktop"
+                />
+                <img
+                  class="w-full hidden lg:block rounded-[1rem]"
+                  src="./assets/images/image-panna-cotta-desktop.jpg"
+                  alt="waffle image desktop"
+                />
+
+                <button
+                  class="add-to-cart-btn group absolute bottom-0 left-1/2 w-[55%] -translate-x-1/2 translate-y-1/2 cursor-pointer rounded-[2rem] bg-[#fff] md:w-[72%] xl:w-[60%]"
+                >
+                  <!-- ADD TO CART STATE -->
+                  <div
+                    class="add-to-cart flex items-center justify-center gap-[0.5rem] rounded-[2rem] border-2 px-[2rem] py-[1rem] hover:border-[#c73a0f]"
+                  >
+                    <img src="./assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+                    <span class="text-[1.4rem] font-[600] group-hover:text-[#c73a0f] lg:text-[1.2rem] xl:text-[1.4rem]">
+                      Add to Cart
+                    </span>
+                  </div>
+
+                  <!-- QUANTITY STATE -->
+                  <div
+                    class="select-quantity hidden flex w-full items-center justify-between rounded-[2rem] bg-[#c73a0f] px-[2rem] py-[1rem]"
+                  >
+                    <!-- MINUS BUTTON -->
+                    <span
+                      class="decrement group/minus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/minus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M0 4.375h10v1.25H0v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+
+                    <span class="quantity-value font-[500] text-[#fff]">0</span>
+
+                    <!-- PLUS BUTTON -->
+                    <span
+                      class="increment group/plus flex h-8 w-8 items-center justify-center rounded-full border border-[#fff] p-[0.5rem] transition hover:bg-[#fff]"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+                        <path
+                          class="text-[#fff] transition group-hover/plus:text-[#c73a0f]"
+                          fill="currentColor"
+                          d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10v-1.25Z"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="product-text-box mt-[4rem] leading-[1] flex flex-col gap-[0.8rem]">
+                <span class="product-tag">Panna Cotta</span>
+                <h2 class="product-name text-[#260f08] font-[600]">Vanilla Panna Cotta</h2>
+                <p class="product-price text-[#c73a0f] font-[600]">$6.50</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart bg-[#fff] p-[2.5rem] rounded-[1rem]">
+          <h2 class="cart-title text-[#c73a0f] text-[2.5rem] lg:text-[3rem] font-[700] mb-[1.5rem]">Your Cart (0)</h2>
+
+          <div class="empty-cart flex flex-col items-center gap-[1.5rem] py-[2rem]">
+            <img src="./assets/images/illustration-empty-cart.svg" alt="" class="w-[10rem]" />
+            <p class="text-[#87635a] text-[1.4rem] text-center font-[500]">Your added items will appear here</p>
+          </div>
+
+          <div class="cart-content hidden">
+            <div class="cart-items-box flex flex-col gap-[1rem]"></div>
+
+            <span class="flex items-center justify-between pt-[1.5rem]">
+              <p class="text-[#260f08] text-[1.6rem]">Order Total</p>
+              <p class="total-price text-[2rem] text-[#260f08] font-[700]">$0.00</p>
+            </span>
+
+            <div class="flex flex-col gap-[2rem] pt-[2rem]">
+              <span class="bg-[#fcf9f7] p-[1rem] flex items-center justify-center gap-[1rem] rounded-[1rem]">
+                <img src="./assets/images/icon-carbon-neutral.svg" alt="carbon-neutral Icon" />
+                <p class="text-[#260f08] text-[1.4rem]">
+                  This is a <span class="font-[600]">carbon-neutral</span> delivery
+                </p>
+              </span>
+              <button
+                class="confirm-order-btn w-full bg-[#c73a0f] hover:bg-[#9F2E0C] text-[#f4edeb] text-[1.8rem] font-[700] p-[1rem] rounded-[2.5rem] cursor-pointer transition-all duration-300"
+              >
+                Confirm Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="overlay hidden min-h-screen w-full bg-[#000] opacity-50 fixed top-0 right-0 z-5"></div>
+
+    <div
+      class="modal hidden bg-[#fff] max-h-[90vh] overflow-y-auto w-full md:w-[50rem] p-[2rem] rounded-[1rem] z-10 fixed top-1/2 -translate-y-1/2 right-1/2 translate-x-1/2"
+    >
+      <div class="modal-heading flex flex-col gap-[1rem]">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M21 32.121L13.5 24.6195L15.6195 22.5L21 27.879L32.3775 16.5L34.5 18.6225L21 32.121Z"
+            fill="#1EA575"
+          />
+          <path
+            d="M24 3C19.8466 3 15.7865 4.23163 12.333 6.53914C8.8796 8.84665 6.18798 12.1264 4.59854 15.9636C3.0091 19.8009 2.59323 24.0233 3.40352 28.0969C4.21381 32.1705 6.21386 35.9123 9.15077 38.8492C12.0877 41.7861 15.8295 43.7862 19.9031 44.5965C23.9767 45.4068 28.1991 44.9909 32.0364 43.4015C35.8736 41.812 39.1534 39.1204 41.4609 35.667C43.7684 32.2135 45 28.1534 45 24C45 18.4305 42.7875 13.089 38.8493 9.15076C34.911 5.21249 29.5696 3 24 3ZM24 42C20.4399 42 16.9598 40.9443 13.9997 38.9665C11.0397 36.9886 8.73256 34.1774 7.37018 30.8883C6.0078 27.5992 5.65134 23.98 6.34587 20.4884C7.04041 16.9967 8.75474 13.7894 11.2721 11.2721C13.7894 8.75473 16.9967 7.0404 20.4884 6.34587C23.98 5.65133 27.5992 6.00779 30.8883 7.37017C34.1774 8.73255 36.9886 11.0397 38.9665 13.9997C40.9443 16.9598 42 20.4399 42 24C42 28.7739 40.1036 33.3523 36.7279 36.7279C33.3523 40.1036 28.7739 42 24 42Z"
+            fill="#1EA575"
+          />
+        </svg>
+
+        <span class="flex flex-col gap-[0.5rem]">
+          <h2 class="text-[3.5rem] text-[#260f08] font-[800] leading-[1.2]">Order Confirmed</h2>
+          <p class="text-[#c9aea6] text-[1.4rem] font-[500]">We hope you enjoy your food!</p>
+        </span>
+      </div>
+
+      <div
+        class="modal-items bg-[#fcf9f7] p-[2rem] text-[1.2rem] md:text-[1.6rem] flex flex-col gap-[1rem] mt-[1.5rem]"
+      ></div>
+
+      <span class="modal-total bg-[#fcf9f7] flex items-center justify-between pt-[0] p-[2rem]">
+        <p class="text-[#260f08] text-[1.6rem]">Order Total</p>
+        <p class="total-price text-[1.6rem] text-[#260f08] font-[700]">$0.00</p>
+      </span>
+
+      <button
+        class="start-new-order-btn w-full bg-[#c73a0f] hover:bg-[#9F2E0C] text-[#f4edeb] text-[1.6rem] font-[600] p-[1rem] mt-[1.5rem] rounded-[2.5rem] cursor-pointer transition-all duration-300"
+      >
+        Start new order
+      </button>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
